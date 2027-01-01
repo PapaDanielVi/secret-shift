@@ -235,7 +235,7 @@ linters:
       # Default: [ switch ]
       check:
         - switch
-        - map
+        - mapliteral
       # Presence of `default` case in switch statements satisfies exhaustiveness.
       # Default: false
       default-signifies-exhaustive: true
