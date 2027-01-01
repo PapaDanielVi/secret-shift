@@ -20,7 +20,7 @@ type Registration struct {
 
 // registry holds all registered providers.
 //nolint:gochecknoglobals
-var registry = map[Type]Registration{}
+var registry = make(map[Type]Registration)
 
 // Register adds a provider to the registry.
 func Register(r Registration) {
