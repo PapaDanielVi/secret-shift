@@ -190,10 +190,8 @@ func (p *Provider) writeSecret(ctx context.Context, data map[string]string) erro
 
 	if errors.IsNotFound(err) {
 		secret := &corev1.Secret{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      name,
-				Namespace: p.namespace,
-			},
+			Name:       name,
+			Namespace:  p.namespace,
 			StringData: data,
 		}
 		_, err = p.clientset.CoreV1().Secrets(p.namespace).Create(ctx, secret, metav1.CreateOptions{})
@@ -227,11 +225,9 @@ func (p *Provider) writeConfigMap(ctx context.Context, data map[string]string) e
 
 	if errors.IsNotFound(err) {
 		cm := &corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      name,
-				Namespace: p.namespace,
-			},
-			Data: data,
+			Name:      name,
+			Namespace: p.namespace,
+			Data:      data,
 		}
 		_, err = p.clientset.CoreV1().ConfigMaps(p.namespace).Create(ctx, cm, metav1.CreateOptions{})
 		if err != nil {

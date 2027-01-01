@@ -76,7 +76,7 @@ func (p *Provider) Read(_ context.Context) ([]provider.Secret, error) {
 	var result []provider.Secret
 
 	opts := &gogitlab.ListProjectVariablesOptions{
-		ListOptions: gogitlab.ListOptions{PerPage: maxPerPage},
+		PerPage: maxPerPage,
 	}
 
 	for {
@@ -141,7 +141,7 @@ func (p *Provider) listExisting(_ context.Context) (map[string]bool, error) {
 	// signature for interface consistency and future use.
 	existing := make(map[string]bool)
 	opts := &gogitlab.ListProjectVariablesOptions{
-		ListOptions: gogitlab.ListOptions{PerPage: maxPerPage},
+		PerPage: maxPerPage,
 	}
 
 	for {
